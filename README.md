@@ -38,6 +38,7 @@ We hope you find these prompts useful and have fun using Claude!
 * [Happy AI Opus 5.5 Video Prompts](https://github.com/wutuobangai/happy-ai-opus55-video-prompts) - Chinese-language selection of 30 attributed video prompts with preview GIFs, linked to a free gallery of 927 cases.
 * [Awesome Opus Video Prompts — Leadde Open Lab](https://github.com/LeaddeOpenLab/awesome-opus-5-5-video-prompts) - Claude animation examples with published prompts, creator sources, and a searchable English/Chinese preview gallery.
 * [Most Capable Agent System Prompt](https://github.com/fainir/most-capable-agent-system-prompt) - copy-paste system prompt that has Claude Code (or Codex, Cursor) build a durable, file-based agent system for general computer work: task graphs, verification before "done", file memory, evals, approvals and a self-improvement loop
+* [Tivrin Career & ATS MCP Skill](https://github.com/Tivrin/tivrin-claude-cursor-skills) - MIT-licensed Claude Code `SKILL.md` and career/ATS prompt templates paired with Tivrin's zero-auth Streamable HTTP MCP server (`https://tivrin.com/mcp/public`) for live direct-employer job search across 600,000+ open roles, native-currency stated salary medians, and parser-safe resume audits
 
 ## Contents
 - [Claude Code Coding Prompt](claudecode/LinusTorvalds.md)
