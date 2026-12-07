@@ -39,6 +39,8 @@ We hope you find these prompts useful and have fun using Claude!
 * [Awesome Opus Video Prompts — Leadde Open Lab](https://github.com/LeaddeOpenLab/awesome-opus-5-5-video-prompts) - Claude animation examples with published prompts, creator sources, and a searchable English/Chinese preview gallery.
 * [Most Capable Agent System Prompt](https://github.com/fainir/most-capable-agent-system-prompt) - copy-paste system prompt that has Claude Code (or Codex, Cursor) build a durable, file-based agent system for general computer work: task graphs, verification before "done", file memory, evals, approvals and a self-improvement loop
 
+- [ap (Agentic Productivity CLI & MCP)](https://github.com/xgbtxy/ap) - Open-source Rust CLI & MCP server for Claude Code and AI coding workflows: AST code maps, symbol-level atomic edits, 80-99% test/build log compression, and local SQLite rule recall (MIT).
+
 ## Contents
 - [Claude Code Coding Prompt](claudecode/LinusTorvalds.md)
 - [AI Resume (with Claude Artifacts)](#ai-resumewith-claude-artifacts)
