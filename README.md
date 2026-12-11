@@ -178,6 +178,7 @@ We hope you find these prompts useful and have fun using Claude!
 - [Custom AI Operating System for a Small Business](#custom-ai-operating-system-for-a-small-business)
 - [Chase a Late Invoice (Three-Step Reminders)](#chase-a-late-invoice-three-step-reminders)
 - [Summarize Long Email Threads (10 prompts)](#summarize-long-email-threads-10-prompts)
+- [Check a Supplier Invoice Before Paying (Five Accounts Payable Prompts)](#check-a-supplier-invoice-before-paying-five-accounts-payable-prompts)
 
 
 ## AI Resume（with Claude Artifacts)
@@ -3121,3 +3122,65 @@ Here are my emails from the past week. Group them by sender or topic, give each 
 ```
 
 Source: [Email Thread Prompt Pack](https://mail2action.com/summarize-email-threads) by Mail2Action, CC BY 4.0.
+
+## Check a Supplier Invoice Before Paying (Five Accounts Payable Prompts)
+Five prompts for a small business or accounts payable team that wants Claude to check supplier invoices before anyone pays them: extract the details, check the arithmetic, match the purchase order and look for duplicates, compare the bank details with the supplier master, then put everything in one decision table. Run the steps in order in the same conversation, fill in the {{placeholders}}, and keep approval and payment with a person.
+
+Step 1, extract every detail without correcting anything:
+```
+You are helping an accounts payable team check supplier invoices before payment. Attached are the supplier invoices to check (PDF, image or pasted text).
+Do not decide anything about payment yet.
+
+1. For each invoice, make one table with: supplier name, supplier tax ID, our company name and tax ID, invoice number, invoice date, PO number, each line (description, quantity, unit price, line amount), net amount, VAT rate, VAT amount, total, the last four digits of any bank account shown, and the sender's email address if it appears.
+2. Copy every figure exactly as printed. Do not correct anything at this stage.
+3. If a detail is missing, write MISSING. If you cannot read it clearly, write UNREADABLE and say why. Never fill a gap with a likely value.
+4. Finish with a list of the invoices that lack any of these details: {{REQUIRED_DETAILS}}.
+```
+
+Step 2, check the arithmetic:
+```
+Now check the arithmetic of each invoice. Show the working before any conclusion.
+
+For each line write: quantity x unit price = your result, then the printed line amount, then the difference.
+Then write: sum of your line results = net; net x VAT rate = VAT, rounded to 2 decimals; net + VAT = total. Put each of your figures next to the printed one, with the difference.
+VAT rates we expect on these purchases: {{VAT_RATES}}. Flag any other rate.
+
+Only after the working, give one verdict per invoice: "Arithmetic OK" or "Arithmetic error" with the amount of the difference. Ignore rounding differences of {{TOLERANCE}} or less.
+Never call an invoice correct unless every step of the working is written above the verdict.
+```
+
+Step 3, match to the purchase order and look for duplicates:
+```
+Attached are two more files: our purchase orders with the quantities received, and the supplier invoices we have already paid in the last few months.
+
+For each invoice:
+1. Find its purchase order. Compare quantity invoiced with quantity ordered and quantity received, and unit price invoiced with the PO price. Show each comparison and the difference in money, net and including VAT.
+2. Check the paid list for the same supplier and invoice number, or the same supplier and the same total with invoice dates less than {{DAYS}} days apart. If you find one, show that row.
+3. Do not assume a price change was agreed. If the invoice differs from the PO, mark it "Query supplier".
+
+Output: one table with invoice, PO, quantity check, price check, duplicate check, and the amount to pay or to recover.
+```
+
+Step 4, check bank details and how the invoice arrived:
+```
+Last check: payment details and how the invoices arrived. Attached is an extract of our supplier master with, for each supplier, the email domain they normally use, the phone number on file and the last four digits of the account we pay.
+
+For each invoice, compare and report:
+- the last four digits of the bank account on the invoice against the master,
+- the sender's email domain against the usual domain, character by character,
+- any request to pay urgently, to use a new account or to keep the matter confidential,
+- any contact name, phone number or address that is not in the master.
+
+You cannot verify a bank account and you must not say that one is genuine. For every invoice with a difference, write "STOP: verify by phone" and a short call script for our team that uses only the phone number from the master, asks the supplier to read out the account they expect to be paid into, and never reads ours to them.
+```
+
+Step 5, decision table and supplier queries:
+```
+Put the four checks together in one decision table: invoice, supplier, total printed, amount we agree to pay, decision (Ready for approval / Query supplier / STOP: verify by phone / Duplicate: do not pay) and the reason in one line.
+Add three totals: invoices received, ready for approval, on hold.
+
+Then draft a short, polite email in {{LANGUAGE}}, signed {{SIGNATURE}}, only for the invoices marked "Query supplier": ask for a corrected invoice or a credit note and state the exact difference. Address it to the contact in our supplier master, not to whoever sent the invoice. Draft nothing for invoices marked STOP or Duplicate.
+I will approve and send everything myself.
+```
+
+Source: [Check a supplier invoice before paying it with ChatGPT, Claude or Copilot](https://agentsfinance.io/entries/prompt-check-supplier-invoice-before-paying-chatgpt-claude-copilot/) (Agents Finance, free; includes sample invoices and a checklist). Claude cannot verify a bank account: any change of payment details is confirmed by phone using the number already on file.
