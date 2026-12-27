@@ -854,6 +854,7 @@ upload your PDF document then use the following prompt:
 ```
 Summarize this PDF document in a bullet point outline. Make a markdown table of study questions and answers.
 ```
+- [IPtorch](https://iptorch.com/mechanical-prior-art-search) - Pay-per-run US and EP mechanical patent prior-art search and element-by-element claim charts, with a free MCP connector.
 
 ## Explain Python Code (official example)
 
